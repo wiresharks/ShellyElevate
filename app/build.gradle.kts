@@ -52,7 +52,7 @@ android {
 
 dependencies {
 
-    implementation(libs.appcompat)
+    implementation(libs.appcompat)run
     implementation(libs.material)
     implementation(libs.lifecycle.runtime.ktx)
     implementation(libs.preference)
