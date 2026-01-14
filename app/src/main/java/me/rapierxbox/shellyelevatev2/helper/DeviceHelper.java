@@ -124,15 +124,20 @@ public class DeviceHelper {
         try
         {
             var content = readFileContent(tempAndHumFile);
-            if (content == null || content == "") return -999;
+            if (content == null || content.trim().isEmpty()) return -999;
 
             String[] tempSplit = content.split(":");
+            if (tempSplit.length < 2) {
+                Log.d(TAG, "Temperature sensor data has invalid format: " + content);
+                return -999;
+            }
+
             double temp = (Double.parseDouble(tempSplit[1]) * 175.0 / 65535.0) - 45.0;
 
             temp += DeviceModel.getReportedDevice().temperatureOffset;
             return Math.round(temp * 10.0) / 10.0;
         } catch (Exception e) {
-            Log.d("TAG", "Error while reading temperature: " + e);
+            Log.d(TAG, "Error while reading temperature: " + e);
             return -999;
         }
     }
@@ -140,16 +145,21 @@ public class DeviceHelper {
     public double getHumidity() {
         try {
             var content = readFileContent(tempAndHumFile);
-            if (content == null || content == "") return -999;
+            if (content == null || content.trim().isEmpty()) return -999;
 
             String[] humiditySplit = content.split(":");
+            if (humiditySplit.length < 2) {
+                Log.d(TAG, "Humidity sensor data has invalid format: " + content);
+                return -999;
+            }
+
             double humidity = Double.parseDouble(humiditySplit[0]) * 100.0 / 65535.0;
 
             humidity += DeviceModel.getReportedDevice().humidityOffset;
 
             return Math.round(humidity);
         } catch (Exception e) {
-            Log.d("TAG", "Error while reading humidity: " + e);
+            Log.d(TAG, "Error while reading humidity: " + e);
             return -999;
         }
     }
